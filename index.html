@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Subham Tewatia — Full-Stack Developer</title>
+<meta name="description" content="Subham Tewatia — Full-Stack Developer (MERN, Rust, WebAssembly) in Gurugram, India. Builder of Toolmunch, Planar, MacSpace and Thali." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#06070b; --bg2:#0c0e15; --panel:rgba(255,255,255,.035); --line:rgba(255,255,255,.09);
+    --text:#e9ecf3; --muted:#8b93a7; --mint:#6ff3c4; --violet:#9a8cff; --amber:#ffc46b;
+    --mono:'JetBrains Mono',ui-monospace,monospace; --sans:'Space Grotesk',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--mint);color:#000}
+
+  #bg{position:fixed;inset:0;z-index:0;display:block}
+  .grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.05;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  main{position:relative;z-index:2}
+
+  /* nav */
+  nav{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:20;display:flex;gap:4px;padding:6px;
+    border:1px solid var(--line);border-radius:999px;background:rgba(8,9,14,.6);backdrop-filter:blur(14px)}
+  nav a{font-size:13px;padding:8px 14px;border-radius:999px;color:var(--muted);transition:.25s}
+  nav a:hover,nav a.on{color:var(--text);background:rgba(255,255,255,.07)}
+  nav a.cta{color:#04120c;background:var(--mint);font-weight:600}
+
+  section{min-height:100vh;padding:120px 7vw 80px;position:relative}
+  .wrap{max-width:1180px;margin:0 auto}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mint);margin-bottom:18px;display:flex;align-items:center;gap:10px}
+  .eyebrow::before{content:"";width:28px;height:1px;background:var(--mint)}
+  h2{font-size:clamp(34px,5vw,60px);line-height:1.05;letter-spacing:-.03em;font-weight:600;margin-bottom:22px}
+  h2 em{font-style:normal;background:linear-gradient(90deg,var(--mint),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lede{color:var(--muted);font-size:18px;max-width:640px}
+
+  /* hero */
+  #home{display:flex;align-items:center}
+  .hero{max-width:1180px;margin:0 auto;width:100%}
+  .avatar{display:flex;align-items:center;gap:14px;margin-bottom:34px}
+  .avatar img{width:54px;height:54px;border-radius:50%;border:1px solid var(--line)}
+  .status{font-family:var(--mono);font-size:12px;color:var(--muted);display:flex;align-items:center;gap:8px}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 0 var(--mint);animation:ping 2s infinite}
+  @keyframes ping{0%{box-shadow:0 0 0 0 rgba(111,243,196,.6)}100%{box-shadow:0 0 0 12px rgba(111,243,196,0)}}
+  .hero h1{font-size:clamp(48px,9vw,128px);line-height:.92;letter-spacing:-.05em;font-weight:700}
+  .hero h1 .line{display:block;overflow:hidden}
+  .hero h1 .line span{display:inline-block;transform:translateY(110%);animation:rise 1s cubic-bezier(.2,.8,.2,1) forwards}
+  .hero h1 .line:nth-child(2) span{animation-delay:.12s}
+  @keyframes rise{to{transform:none}}
+  .hero h1 .grad{background:linear-gradient(100deg,var(--mint) 10%,var(--violet) 60%,var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .role{margin-top:28px;font-family:var(--mono);font-size:clamp(14px,1.6vw,18px);color:var(--muted);min-height:1.6em}
+  .role b{color:var(--text);font-weight:500}
+  .caret{display:inline-block;width:9px;height:1.1em;background:var(--mint);vertical-align:-3px;margin-left:3px;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:12px;font-weight:500;font-size:15px;border:1px solid var(--line);background:var(--panel);transition:.25s;backdrop-filter:blur(8px)}
+  .btn:hover{border-color:rgba(255,255,255,.3);transform:translateY(-2px)}
+  .btn.primary{background:var(--text);color:#06070b;border-color:transparent}
+  .btn svg{width:18px;height:18px}
+  .scroll-hint{position:absolute;bottom:32px;left:7vw;font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.2em;display:flex;align-items:center;gap:12px}
+  .scroll-hint i{width:1px;height:40px;background:linear-gradient(var(--mint),transparent);animation:drip 2s infinite}
+  @keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+  /* glass */
+  .glass{background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:22px;backdrop-filter:blur(16px)}
+
+  /* about */
+  .about-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;margin-top:50px}
+  .about-card{padding:34px}
+  .about-card p{color:#c3c9d6;font-size:17px;margin-bottom:16px}
+  .about-card p:last-child{margin-bottom:0}
+  .facts{display:grid;gap:14px;padding:28px}
+  .fact{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px dashed var(--line)}
+  .fact:last-child{border:0}
+  .fact .k{font-family:var(--mono);font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em;min-width:92px;padding-top:3px}
+  .fact .v{font-size:15px}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}
+  .stat{padding:26px 24px}
+  .stat .n{font-size:44px;font-weight:600;letter-spacing:-.03em;line-height:1}
+  .stat .n small{font-size:20px;color:var(--mint)}
+  .stat .l{color:var(--muted);font-size:13px;margin-top:8px}
+
+  /* projects */
+  .proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:50px;perspective:1400px}
+  .proj{position:relative;padding:32px;min-height:340px;display:flex;flex-direction:column;transform-style:preserve-3d;transition:transform .15s ease-out,border-color .3s;will-change:transform;overflow:hidden}
+  .proj:hover{border-color:rgba(255,255,255,.22)}
+  .proj .glare{position:absolute;inset:0;pointer-events:none;border-radius:inherit;opacity:0;transition:opacity .3s;
+    background:radial-gradient(500px circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.12),transparent 40%)}
+  .proj:hover .glare{opacity:1}
+  .proj .icon{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:24px;margin-bottom:22px;transform:translateZ(40px)}
+  .proj h3{font-size:26px;letter-spacing:-.02em;font-weight:600;transform:translateZ(30px)}
+  .proj .tag{font-family:var(--mono);font-size:12px;color:var(--muted);margin:4px 0 14px;transform:translateZ(20px)}
+  .proj p{color:#b9c0cf;font-size:15px;flex:1;transform:translateZ(15px)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px;transform:translateZ(25px)}
+  .chip{font-family:var(--mono);font-size:11px;padding:5px 9px;border-radius:7px;border:1px solid var(--line);color:#cfd5e1;background:rgba(255,255,255,.03)}
+  .proj .go{position:absolute;top:28px;right:28px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:.3s;transform:translateZ(50px)}
+  .proj:hover .go{background:var(--mint);color:#000;border-color:transparent;transform:translateZ(50px) rotate(-45deg)}
+  .proj .metric{display:flex;gap:22px;margin-top:18px;transform:translateZ(20px)}
+  .proj .metric div{font-size:22px;font-weight:600}
+  .proj .metric span{display:block;font-size:11px;color:var(--muted);font-weight:400;font-family:var(--mono)}
+  .proj.wide{grid-column:span 2}
+
+  /* skills */
+  .skills-wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-top:30px}
+  .sphere-stage{position:relative;height:520px;perspective:900px;cursor:grab;user-select:none;touch-action:none}
+  .sphere-stage:active{cursor:grabbing}
+  .sphere{position:absolute;left:50%;top:50%;transform-style:preserve-3d}
+  .sphere span{position:absolute;white-space:nowrap;font-family:var(--mono);font-size:14px;transform-style:preserve-3d;padding:4px 10px;border-radius:8px;transition:color .2s,background .2s;left:0;top:0}
+  .sphere span:hover{background:var(--mint);color:#000}
+  .sphere-ring{position:absolute;left:50%;top:50%;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;border:1px solid rgba(111,243,196,.12);box-shadow:inset 0 0 80px rgba(154,140,255,.08)}
+  .skill-cats{display:grid;gap:14px}
+  .cat{padding:20px 22px}
+  .cat h4{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mint);margin-bottom:10px;font-weight:500}
+  .cat .chips{margin-top:0;transform:none}
+
+  /* timeline */
+  .timeline{margin-top:50px;position:relative;padding-left:34px}
+  .timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:1px;background:linear-gradient(var(--mint),var(--violet),transparent)}
+  .tl{position:relative;padding:26px 30px;margin-bottom:20px}
+  .tl::before{content:"";position:absolute;left:-32px;top:32px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:2px solid var(--mint)}
+  .tl .when{font-family:var(--mono);font-size:12px;color:var(--muted)}
+  .tl h3{font-size:21px;font-weight:600;margin:4px 0 2px}
+  .tl .org{color:var(--violet);font-size:15px;margin-bottom:10px}
+  .tl p{color:#b9c0cf;font-size:15px}
+
+  /* repos */
+  .repo-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px}
+  .filters{display:flex;flex-wrap:wrap;gap:8px}
+  .filters button{font-family:var(--mono);font-size:12px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;transition:.2s}
+  .filters button.on,.filters button:hover{color:#000;background:var(--mint);border-color:transparent}
+  .repo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
+  .repo{padding:22px;display:flex;flex-direction:column;gap:10px;transition:transform .3s,border-color .3s}
+  .repo:hover{transform:translateY(-6px) rotateX(4deg);border-color:rgba(111,243,196,.4)}
+  .repo .name{font-family:var(--mono);font-size:14px;font-weight:500;word-break:break-word}
+  .repo .desc{color:var(--muted);font-size:13.5px;flex:1}
+  .repo .meta{display:flex;gap:14px;font-family:var(--mono);font-size:11.5px;color:var(--muted);align-items:center}
+  .lang-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:0}
+  .live{font-family:var(--mono);font-size:11px;color:var(--muted)}
+  .live b{color:var(--mint);font-weight:500}
+
+  /* contact */
+  #contact{display:flex;align-items:center;min-height:90vh}
+  .contact-card{padding:clamp(34px,6vw,80px);text-align:center;width:100%}
+  .contact-card h2{font-size:clamp(40px,7vw,96px)}
+  .contact-card .lede{margin:0 auto}
+  .contact-links{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:40px}
+  footer{position:relative;z-index:2;text-align:center;padding:30px;color:var(--muted);font-family:var(--mono);font-size:12px}
+
+  /* reveal */
+  .rv{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+  .rv.in{opacity:1;transform:none}
+
+  /* cursor glow */
+  .cursor{position:fixed;width:340px;height:340px;border-radius:50%;pointer-events:none;z-index:1;left:0;top:0;
+    background:radial-gradient(circle,rgba(111,243,196,.09),transparent 60%);transform:translate(-50%,-50%)}
+
+  @media (max-width:900px){
+    nav a:not(.cta):not(.keep){display:none}
+    .about-grid,.skills-wrap,.proj-grid{grid-template-columns:1fr}
+    .proj.wide{grid-column:auto}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .repo-grid{grid-template-columns:1fr}
+    .sphere-stage{height:380px}
+    .sphere-ring{width:320px;height:320px;margin:-160px 0 0 -160px}
+    .cursor{display:none}
+  }
+  @media (min-width:901px) and (max-width:1100px){.repo-grid{grid-template-columns:repeat(2,1fr)}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.hero h1 .line span{transform:none}}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<div class="grain"></div>
+<div class="cursor" id="cursor"></div>
+
+<nav id="nav">
+  <a href="#home" class="keep on">Home</a>
+  <a href="#about">About</a>
+  <a href="#work">Work</a>
+  <a href="#skills">Skills</a>
+  <a href="#journey">Journey</a>
+  <a href="#repos">Repos</a>
+  <a href="#contact" class="cta">Let's talk</a>
+</nav>
+
+<main>
+  <!-- HERO -->
+  <section id="home">
+    <div class="hero">
+      <div class="avatar">
+        <img src="https://avatars.githubusercontent.com/u/223676417?v=4" alt="Subham Tewatia" />
+        <div class="status"><span class="dot"></span> Open to full-time roles · Gurugram, India</div>
+      </div>
+      <h1>
+        <span class="line"><span>Subham</span></span>
+        <span class="line"><span class="grad">Tewatia.</span></span>
+      </h1>
+      <div class="role">&gt; <b id="typed"></b><span class="caret"></span></div>
+      <div class="hero-actions">
+        <a class="btn primary" href="#work">See my work
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn" href="https://github.com/subhamtewatia1" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.2 2.8.1 3.2.8.8 1.3 1.9 1.3 3.1 0 4.7-2.8 5.7-5.5 6 .4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>
+          GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/subhamtewatia001/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg>
+          LinkedIn</a>
+      </div>
+    </div>
+    <div class="scroll-hint"><i></i> SCROLL</div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap">
+      <div class="eyebrow rv">01 · About</div>
+      <h2 class="rv">I build fast, <em>privacy-first</em><br/>products, end to end.</h2>
+      <div class="about-grid">
+        <div class="glass about-card rv">
+          <p>I'm a Full-Stack Developer working across the stack: React front ends, Node and Rust APIs, and WebAssembly that runs heavy work right in the browser.</p>
+          <p>I like owning things from start to finish. That means requirements, architecture, implementation, deployment and SEO. Most of what I ship keeps people's files on their own device.</p>
+          <p>Right now I'm building <b>Toolmunch</b>, <b>Planar</b>, <b>MacSpace</b> and <b>Thali</b>, and I do software development at <b>Wilyer</b>, where I ship product features from requirement to release.</p>
+        </div>
+        <div class="glass facts rv">
+          <div class="fact"><span class="k">Role</span><span class="v">Software Developer @ Wilyer</span></div>
+          <div class="fact"><span class="k">Focus</span><span class="v">MERN · Rust · WebAssembly · AI agents</span></div>
+          <div class="fact"><span class="k">Education</span><span class="v">MCA (AI &amp; ML), K.R. Mangalam University</span></div>
+          <div class="fact"><span class="k">Based in</span><span class="v">Gurugram, India</span></div>
+          <div class="fact"><span class="k">Open to</span><span class="v">Full-time · on-site, hybrid or remote</span></div>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="glass stat rv"><div class="n" data-count="276">0</div><div class="l">tools shipped in Toolmunch</div></div>
+        <div class="glass stat rv"><div class="n" data-count="196">0</div><div class="l">run fully client-side</div></div>
+        <div class="glass stat rv"><div class="n"><span data-count="16" id="repoCount">0</span><small>+</small></div><div class="l">public repositories</div></div>
+        <div class="glass stat rv"><div class="n"><span data-count="200">0</span><small>ms</small></div><div class="l">floor plan → routable map (Planar)</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section id="work">
+    <div class="wrap">
+      <div class="eyebrow rv">02 · Featured work</div>
+      <h2 class="rv">Things I've <em>built</em>.</h2>
+      <p class="lede rv">Products I've shipped end to end. Move your cursor over a card to tilt it.</p>
+      <div class="proj-grid">
+        <a class="glass proj wide rv" href="https://toolmunch.com" target="_blank" rel="noopener" data-tilt>
+          <div class="glare"></div>
+          <div class="icon" style="background:rgba(111,243,196,.14);color:var(--mint)">⚡</div>
+          <span class="go">↗</span>
+          <h3>Toolmunch</h3>
+          <div class="tag">Browser-first tools suite · toolmunch.com</div>
+          <p>276 free online tools for PDF, image, media, text, developer and AI work. 196 of them run entirely client-side, so files never leave your device. It uses Rust compiled to WebAssembly inside Web Workers, WebGPU shaders, ffmpeg.wasm and tesseract.js OCR. A Rust + Axum API sits over MongoDB, about 300 Astro pages are statically generated, and IndexedDB gives offline support.</p>
+          <div class="metric"><div>276<span>TOOLS</span></div><div>196<span>CLIENT-SIDE</span></div><div>~300<span>STATIC PAGES</span></div></div>
+          <div class="chips"><span class="chip">Astro</span><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Rust</span><span class="chip">Axum</span><span class="chip">MongoDB</span><span class="chip">WebAssembly</span><span class="chip">WebGPU</span><span class="chip">Cloudflare</span></div>
+        </a>
+        <a class="glass proj rv" href="https://github.com/subhamtewatia1/Thali_POS_README.md" target="_blank" rel="noopener" data-tilt>
+          <div class="glare"></div>
+          <div class="icon" style="background:rgba(255,196,107,.14);color:var(--amber)">🍛</div>
+          <span class="go">↗</span>
+          <h3>Thali</h3>
+          <div class="tag">Restaurant operating system</div>
+          <p>An offline-first POS for Indian restaurants. It covers billing, a captain app, a kitchen display, guest QR ordering, inventory, GST and UPI, and Zomato/Swiggy orders. One computer runs it, and every device on the Wi-Fi connects through the browser.</p>
+          <div class="chips"><span class="chip">Rust</span><span class="chip">Axum</span><span class="chip">Tokio</span><span class="chip">Astro</span><span class="chip">PWA</span></div>
+        </a>
+        <a class="glass proj rv" href="https://github.com/subhamtewatia1/Planar" target="_blank" rel="noopener" data-tilt>
+          <div class="glare"></div>
+          <div class="icon" style="background:rgba(154,140,255,.16);color:var(--violet)">🧭</div>
+          <span class="go">↗</span>
+          <h3>Planar</h3>
+          <div class="tag">Indoor mapping &amp; wayfinding</div>
+          <p>Turns a floor plan (PDF, DXF, SVG, image or GeoJSON) into a routable indoor map with a QR code. Room detection runs in the browser, A* routing keeps paths to the middle of corridors, and it supports step-free routes across floors.</p>
+          <div class="chips"><span class="chip">React</span><span class="chip">Vite</span><span class="chip">Leaflet</span><span class="chip">pdf.js</span><span class="chip">A*</span><span class="chip">GeoJSON</span></div>
+        </a>
+        <a class="glass proj rv" href="https://macspace.app" target="_blank" rel="noopener" data-tilt>
+          <div class="glare"></div>
+          <div class="icon" style="background:rgba(120,190,255,.14);color:#8cc8ff"></div>
+          <span class="go">↗</span>
+          <h3>MacSpace</h3>
+          <div class="tag">Native macOS cleanup app · macspace.app</div>
+          <p>Smart Scan, Space Lens, adware protection, an uninstaller, a shredder and live widgets. Every deletion passes a safety guard twice, and Pro licences are Ed25519-signed and verified offline.</p>
+          <div class="chips"><span class="chip">Swift</span><span class="chip">SwiftUI</span><span class="chip">Ed25519</span><span class="chip">macOS</span></div>
+        </a>
+        <div class="glass proj rv" data-tilt>
+          <div class="glare"></div>
+          <div class="icon" style="background:rgba(255,120,150,.14);color:#ff8fa8">🏛️</div>
+          <h3>Jan Vanni</h3>
+          <div class="tag">Civic complaint redressal platform</div>
+          <p>Citizens report local issues with photos and location, and authorities assign and resolve them on a live map. It has five role-based dashboards, audit logs and PDF reports, secured with JWT, Google OAuth and rate limiting.</p>
+          <div class="chips"><span class="chip">React</span><span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">MongoDB</span><span class="chip">Leaflet</span></div>
+        </div>
+        <a class="glass proj wide rv" href="https://github.com/subhamtewatia1/Smart-Delivery-Route-Optimizer" target="_blank" rel="noopener" data-tilt>
+          <div class="glare"></div>
+          <div class="icon" style="background:rgba(111,243,196,.14);color:var(--mint)">🚚</div>
+          <span class="go">↗</span>
+          <h3>Smart Delivery Route Optimizer</h3>
+          <div class="tag">Algorithms · zero dependencies</div>
+          <p>Models a delivery network as a weighted graph. It runs Dijkstra on a hand-written indexed heap and compares it with Bellman–Ford and Floyd–Warshall. Schedules come from greedy strategies with 2-opt and multi-vehicle dispatch, and it renders SVG route maps. Benchmarked on networks of 50 to 6,400 locations, with 67 tests.</p>
+          <div class="chips"><span class="chip">Python</span><span class="chip">Graphs</span><span class="chip">Dijkstra</span><span class="chip">2-opt</span><span class="chip">SVG</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="eyebrow rv">03 · Toolbox</div>
+      <h2 class="rv">My <em>stack</em>, in 3D.</h2>
+      <p class="lede rv">Drag the sphere to spin it.</p>
+      <div class="skills-wrap">
+        <div class="sphere-stage rv" id="stage"><div class="sphere-ring"></div><div class="sphere" id="sphere"></div></div>
+        <div class="skill-cats">
+          <div class="glass cat rv"><h4>Languages</h4><div class="chips"><span class="chip">JavaScript</span><span class="chip">TypeScript</span><span class="chip">Python</span><span class="chip">Rust</span><span class="chip">Swift</span><span class="chip">SQL</span><span class="chip">R</span></div></div>
+          <div class="glass cat rv"><h4>Frontend</h4><div class="chips"><span class="chip">React</span><span class="chip">Next.js</span><span class="chip">Astro</span><span class="chip">Vite</span><span class="chip">Tailwind</span><span class="chip">React Native / Expo</span><span class="chip">SwiftUI</span></div></div>
+          <div class="glass cat rv"><h4>Backend</h4><div class="chips"><span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">Rust (Axum)</span><span class="chip">REST</span><span class="chip">JWT / OAuth</span></div></div>
+          <div class="glass cat rv"><h4>Web platform</h4><div class="chips"><span class="chip">WebAssembly</span><span class="chip">WebGPU</span><span class="chip">Web Workers</span><span class="chip">IndexedDB</span><span class="chip">pdf.js</span><span class="chip">ffmpeg.wasm</span></div></div>
+          <div class="glass cat rv"><h4>Data · AI · Deploy</h4><div class="chips"><span class="chip">MongoDB</span><span class="chip">pandas</span><span class="chip">Power BI</span><span class="chip">Tableau</span><span class="chip">Claude API</span><span class="chip">Agent loops</span><span class="chip">Cloudflare</span><span class="chip">Render</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JOURNEY -->
+  <section id="journey">
+    <div class="wrap">
+      <div class="eyebrow rv">04 · Journey</div>
+      <h2 class="rv">Where I've <em>been</em>.</h2>
+      <div class="timeline">
+        <div class="glass tl rv">
+          <div class="when">Now</div>
+          <h3>Software Developer</h3>
+          <div class="org">Wilyer · Gurugram</div>
+          <p>I ship product features end to end, from requirement to release, across front end, back end and deployment.</p>
+        </div>
+        <div class="glass tl rv">
+          <div class="when">Ongoing</div>
+          <h3>Independent products</h3>
+          <div class="org">Toolmunch · Planar · MacSpace · Thali</div>
+          <p>I design, build and launch my own products: a 276-tool browser suite, an indoor wayfinding studio, a commercial macOS app and a restaurant OS.</p>
+        </div>
+        <div class="glass tl rv">
+          <div class="when">Master's</div>
+          <h3>MCA: Artificial Intelligence &amp; Machine Learning</h3>
+          <div class="org">K.R. Mangalam University</div>
+          <p>ML fundamentals, advanced databases, algorithms and data structures, and applied AI with agentic tool-calling.</p>
+        </div>
+        <div class="glass tl rv">
+          <div class="when">Bachelor's</div>
+          <h3>BCA: Data Analytics</h3>
+          <div class="org">GD Goenka University</div>
+          <p>Data wrangling, EDA and BI. Projects include Black Friday sales, heart disease EDA, GDP analysis and IMDB data wrangling.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REPOS -->
+  <section id="repos">
+    <div class="wrap">
+      <div class="repo-head">
+        <div>
+          <div class="eyebrow rv">05 · Open source</div>
+          <h2 class="rv">Live from <em>GitHub</em>.</h2>
+          <div class="live rv" id="liveNote">Fetching from api.github.com…</div>
+        </div>
+        <div class="filters rv" id="filters"></div>
+      </div>
+      <div class="repo-grid" id="repoGrid"></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap" style="width:100%">
+      <div class="glass contact-card rv">
+        <div class="eyebrow" style="justify-content:center">06 · Contact</div>
+        <h2>Let's build<br/><em>something.</em></h2>
+        <p class="lede">I'm open to full-time roles (on-site, hybrid or remote) and good conversations about web performance, Rust and WebAssembly.</p>
+        <div class="contact-links">
+          <a class="btn primary" href="mailto:subhamtewatia2@gmail.com">✉ subhamtewatia2@gmail.com</a>
+          <a class="btn" href="https://www.linkedin.com/in/subhamtewatia001/" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a class="btn" href="https://github.com/subhamtewatia1" target="_blank" rel="noopener">GitHub ↗</a>
+          <a class="btn" href="https://toolmunch.com" target="_blank" rel="noopener">toolmunch.com ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>© <span id="yr"></span> Subham Tewatia · Built with Three.js</footer>
+
+<script type="importmap">
+{ "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js" } }
+</script>
+
+<!-- 3D background -->
+<script type="module">
+import * as THREE from 'three';
+
+const canvas = document.getElementById('bg');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(0x06070b, 0.045);
+const camera = new THREE.PerspectiveCamera(55, innerWidth / innerHeight, 0.1, 100);
+camera.position.set(0, 0, 9);
+
+const noise = `
+vec3 mod289(vec3 x){return x-floor(x*(1./289.))*289.;}
+vec4 mod289(vec4 x){return x-floor(x*(1./289.))*289.;}
+vec4 permute(vec4 x){return mod289(((x*34.)+1.)*x);}
+vec4 taylorInvSqrt(vec4 r){return 1.79284291400159-.85373472095314*r;}
+float snoise(vec3 v){
+  const vec2 C=vec2(1./6.,1./3.);const vec4 D=vec4(0.,.5,1.,2.);
+  vec3 i=floor(v+dot(v,C.yyy));vec3 x0=v-i+dot(i,C.xxx);
+  vec3 g=step(x0.yzx,x0.xyz);vec3 l=1.-g;vec3 i1=min(g.xyz,l.zxy);vec3 i2=max(g.xyz,l.zxy);
+  vec3 x1=x0-i1+C.xxx;vec3 x2=x0-i2+C.yyy;vec3 x3=x0-D.yyy;
+  i=mod289(i);
+  vec4 p=permute(permute(permute(i.z+vec4(0.,i1.z,i2.z,1.))+i.y+vec4(0.,i1.y,i2.y,1.))+i.x+vec4(0.,i1.x,i2.x,1.));
+  float n_=.142857142857;vec3 ns=n_*D.wyz-D.xzx;
+  vec4 j=p-49.*floor(p*ns.z*ns.z);vec4 x_=floor(j*ns.z);vec4 y_=floor(j-7.*x_);
+  vec4 x=x_*ns.x+ns.yyyy;vec4 y=y_*ns.x+ns.yyyy;vec4 h=1.-abs(x)-abs(y);
+  vec4 b0=vec4(x.xy,y.xy);vec4 b1=vec4(x.zw,y.zw);
+  vec4 s0=floor(b0)*2.+1.;vec4 s1=floor(b1)*2.+1.;vec4 sh=-step(h,vec4(0.));
+  vec4 a0=b0.xzyw+s0.xzyw*sh.xxyy;vec4 a1=b1.xzyw+s1.xzyw*sh.zzww;
+  vec3 p0=vec3(a0.xy,h.x);vec3 p1=vec3(a0.zw,h.y);vec3 p2=vec3(a1.xy,h.z);vec3 p3=vec3(a1.zw,h.w);
+  vec4 norm=taylorInvSqrt(vec4(dot(p0,p0),dot(p1,p1),dot(p2,p2),dot(p3,p3)));
+  p0*=norm.x;p1*=norm.y;p2*=norm.z;p3*=norm.w;
+  vec4 m=max(.6-vec4(dot(x0,x0),dot(x1,x1),dot(x2,x2),dot(x3,x3)),0.);m=m*m;
+  return 42.*dot(m*m,vec4(dot(p0,x0),dot(p1,x1),dot(p2,x2),dot(p3,x3)));
+}`;
+
+// Morphing core blob
+const uniforms = { uTime: { value: 0 }, uHover: { value: 0 }, uAlpha: { value: 1 } };
+const blobMat = new THREE.ShaderMaterial({
+  uniforms,
+  vertexShader: noise + `
+    uniform float uTime; uniform float uHover;
+    varying float vN; varying vec3 vNormal; varying vec3 vPos;
+    void main(){
+      float n = snoise(normal*1.4 + uTime*.25);
+      float n2 = snoise(normal*3.2 - uTime*.4)*.35;
+      vN = n + n2;
+      vec3 p = position + normal*(vN*(.38+uHover*.25));
+      vNormal = normalize(normalMatrix*normal); vPos = p;
+      gl_Position = projectionMatrix*modelViewMatrix*vec4(p,1.);
+    }`,
+  fragmentShader: `
+    uniform float uAlpha;
+    varying float vN; varying vec3 vNormal; varying vec3 vPos;
+    void main(){
+      vec3 mint = vec3(.435,.953,.769), violet = vec3(.604,.549,1.), amber = vec3(1.,.77,.42);
+      float fres = pow(1.-abs(dot(vNormal, vec3(0.,0.,1.))), 2.2);
+      vec3 col = mix(violet, mint, smoothstep(-.6,.8,vN));
+      col = mix(col, amber, smoothstep(.75,1.2,vN)*.6);
+      col = col*(.18+fres*1.25);
+      gl_FragColor = vec4(col, .95*uAlpha);
+    }`,
+  transparent: true,
+});
+const blob = new THREE.Mesh(new THREE.IcosahedronGeometry(1.9, 64), blobMat);
+const wire = new THREE.Mesh(new THREE.IcosahedronGeometry(2.75, 2),
+  new THREE.MeshBasicMaterial({ color: 0x6ff3c4, wireframe: true, transparent: true, opacity: .07 }));
+const core = new THREE.Group(); core.add(blob, wire); scene.add(core);
+
+// Orbit rings
+const rings = new THREE.Group();
+[[3.4, 0x9a8cff, .25], [4.1, 0x6ff3c4, .16], [4.9, 0xffc46b, .1]].forEach(([r, c, o], i) => {
+  const m = new THREE.Mesh(new THREE.TorusGeometry(r, .006, 8, 200),
+    new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: o }));
+  m.rotation.x = Math.PI / 2 + (i - 1) * .35; m.rotation.y = i * .4; m.userData.baseO = o;
+  rings.add(m);
+  const sat = new THREE.Mesh(new THREE.SphereGeometry(.05 + i * .015, 16, 16), new THREE.MeshBasicMaterial({ color: c, transparent: true }));
+  sat.userData = { r, speed: .3 - i * .07, ring: m, phase: i * 2 };
+  rings.add(sat);
+});
+scene.add(rings);
+
+// Starfield
+const N = 2600, pos = new Float32Array(N * 3), col = new Float32Array(N * 3);
+const palette = [new THREE.Color(0x6ff3c4), new THREE.Color(0x9a8cff), new THREE.Color(0xffffff)];
+for (let i = 0; i < N; i++) {
+  const r = 8 + Math.random() * 40, t = Math.random() * Math.PI * 2, p = Math.acos(2 * Math.random() - 1);
+  pos.set([r * Math.sin(p) * Math.cos(t), r * Math.sin(p) * Math.sin(t), r * Math.cos(p)], i * 3);
+  const c = palette[Math.random() < .7 ? 2 : (Math.random() < .5 ? 0 : 1)];
+  col.set([c.r, c.g, c.b], i * 3);
+}
+const sg = new THREE.BufferGeometry();
+sg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+sg.setAttribute('color', new THREE.BufferAttribute(col, 3));
+const stars = new THREE.Points(sg, new THREE.PointsMaterial({ size: .06, vertexColors: true, transparent: true, opacity: .8, sizeAttenuation: true }));
+scene.add(stars);
+
+// Floating code shapes
+const shapes = new THREE.Group();
+const geos = [new THREE.OctahedronGeometry(.25), new THREE.TetrahedronGeometry(.28), new THREE.BoxGeometry(.3, .3, .3), new THREE.TorusGeometry(.18, .06, 12, 32)];
+for (let i = 0; i < 26; i++) {
+  const m = new THREE.Mesh(geos[i % geos.length], new THREE.MeshBasicMaterial({ color: [0x6ff3c4, 0x9a8cff, 0xffc46b][i % 3], wireframe: true, transparent: true, opacity: .45 }));
+  m.position.set((Math.random() - .5) * 22, (Math.random() - .5) * 40 - 10, (Math.random() - .5) * 8 - 4);
+  m.userData.s = Math.random() * .6 + .2;
+  shapes.add(m);
+}
+scene.add(shapes);
+
+// Interaction
+const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
+addEventListener('pointermove', e => { mouse.tx = e.clientX / innerWidth - .5; mouse.ty = e.clientY / innerHeight - .5; });
+let scrollP = 0;
+addEventListener('scroll', () => { scrollP = scrollY / Math.max(1, document.body.scrollHeight - innerHeight); }, { passive: true });
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+let hoverT = 0;
+document.querySelectorAll('.btn, .proj, nav a').forEach(el => {
+  el.addEventListener('pointerenter', () => hoverT = 1);
+  el.addEventListener('pointerleave', () => hoverT = 0);
+});
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clock = new THREE.Clock();
+const mobile = innerWidth < 900;
+function tick() {
+  const t = clock.getElapsedTime();
+  const dt = reduce ? 0 : 1;
+  uniforms.uTime.value = t * dt;
+  uniforms.uHover.value += (hoverT - uniforms.uHover.value) * .05;
+  const heroFade = Math.max(.22, 1 - (scrollY / innerHeight) * .9);
+  uniforms.uAlpha.value = heroFade; wire.material.opacity = .07 * heroFade;
+  rings.children.forEach(o => { if (o.material) o.material.opacity = (o.userData.ring ? 1 : o.userData.baseO) * heroFade; });
+  mouse.x += (mouse.tx - mouse.x) * .05; mouse.y += (mouse.ty - mouse.y) * .05;
+
+  // Core drifts to the right on desktop, follows scroll
+  const baseX = mobile ? 0 : 3.2;
+  core.position.x = baseX - scrollP * (mobile ? 0 : 6.4) * Math.sin(scrollP * Math.PI);
+  core.position.y = -scrollP * 1.5;
+  core.rotation.y = t * .12 * dt + mouse.x * .8 + scrollP * 4;
+  core.rotation.x = mouse.y * .6 + scrollP * 2;
+  const s = mobile ? .7 : 1 - scrollP * .25;
+  core.scale.setScalar(s);
+  rings.position.copy(core.position); rings.scale.setScalar(s);
+  rings.rotation.z = t * .05 * dt; rings.rotation.x = mouse.y * .3;
+  rings.children.forEach(o => {
+    if (!o.userData.ring) return;
+    const a = t * o.userData.speed * dt + o.userData.phase;
+    const v = new THREE.Vector3(Math.cos(a) * o.userData.r, Math.sin(a) * o.userData.r, 0);
+    v.applyEuler(o.userData.ring.rotation);
+    o.position.copy(v);
+  });
+
+  stars.rotation.y = t * .01 * dt + mouse.x * .1;
+  stars.rotation.x = mouse.y * .05;
+  shapes.children.forEach(m => { m.rotation.x += .004 * m.userData.s * dt; m.rotation.y += .006 * m.userData.s * dt; });
+  shapes.position.y = scrollP * 30;
+
+  camera.position.x = mouse.x * 1.2; camera.position.y = -mouse.y * .8;
+  camera.lookAt(0, 0, 0);
+  renderer.render(scene, camera);
+  requestAnimationFrame(tick);
+}
+tick();
+</script>
+
+<!-- UI interactions -->
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+// Typing roles
+const roles = ['Full-Stack Developer (MERN)', 'Rust & WebAssembly engineer', 'Builder of Toolmunch, Planar & MacSpace', 'MCA in AI & ML', 'Privacy-first product maker'];
+const typed = document.getElementById('typed');
+let ri = 0, ci = 0, del = false;
+(function type() {
+  const w = roles[ri];
+  typed.textContent = w.slice(0, ci);
+  if (!del && ci < w.length) ci++;
+  else if (del && ci > 0) ci--;
+  else if (!del) { del = true; return setTimeout(type, 1600); }
+  else { del = false; ri = (ri + 1) % roles.length; }
+  setTimeout(type, del ? 28 : 55);
+})();
+
+// Cursor glow
+const cur = document.getElementById('cursor');
+addEventListener('pointermove', e => { cur.style.left = e.clientX + 'px'; cur.style.top = e.clientY + 'px'; });
+
+// Reveal + counters
+const countUp = el => {
+  const end = +el.dataset.count, t0 = performance.now(), d = 1400;
+  const step = now => { const p = Math.min(1, (now - t0) / d); el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+};
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add('in');
+  e.target.querySelectorAll('[data-count]').forEach(countUp);
+  if (e.target.dataset.count) countUp(e.target);
+  io.unobserve(e.target);
+}), { threshold: .15 });
+document.querySelectorAll('.rv').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 70 + 'ms'; io.observe(el); });
+
+// Active nav
+const links = [...document.querySelectorAll('nav a')];
+const navIO = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id && !a.classList.contains('cta')));
+}), { rootMargin: '-50% 0px -50% 0px', threshold: 0 });
+document.querySelectorAll('section').forEach(s => navIO.observe(s));
+
+// 3D tilt cards
+document.querySelectorAll('[data-tilt]').forEach(card => {
+  card.addEventListener('pointermove', e => {
+    const r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    card.style.transform = `rotateY(${(x - .5) * 14}deg) rotateX(${(.5 - y) * 12}deg) translateZ(10px)`;
+    card.style.setProperty('--gx', x * 100 + '%'); card.style.setProperty('--gy', y * 100 + '%');
+  });
+  card.addEventListener('pointerleave', () => card.style.transform = '');
+});
+
+// 3D skill sphere
+const skills = ['React','Rust','WebAssembly','TypeScript','Node.js','MongoDB','Astro','Next.js','Axum','Swift','SwiftUI','Python','WebGPU','Tailwind','Express','pandas','Power BI','Claude API','Vite','Leaflet','pdf.js','ffmpeg.wasm','IndexedDB','Web Workers','JWT','OAuth','SQL','Cloudflare','React Native','Tokio','Git','Tableau','NumPy','Expo','R','GeoJSON'];
+const sphere = document.getElementById('sphere'), stage = document.getElementById('stage');
+const R = innerWidth < 900 ? 150 : 200;
+const tags = skills.map((s, i) => {
+  const el = document.createElement('span'); el.textContent = s; sphere.appendChild(el);
+  const phi = Math.acos(-1 + (2 * i + 1) / skills.length), theta = Math.sqrt(skills.length * Math.PI) * phi;
+  return { el, x: R * Math.cos(theta) * Math.sin(phi), y: R * Math.sin(theta) * Math.sin(phi), z: R * Math.cos(phi), w: 0 };
+});
+tags.forEach(t => t.w = t.el.offsetWidth);
+let ax = .003, ay = .004, drag = false, lx = 0, ly = 0;
+stage.addEventListener('pointerdown', e => { drag = true; lx = e.clientX; ly = e.clientY; stage.setPointerCapture(e.pointerId); });
+stage.addEventListener('pointermove', e => { if (!drag) return; ay = (e.clientX - lx) * .0009; ax = -(e.clientY - ly) * .0009; lx = e.clientX; ly = e.clientY; });
+stage.addEventListener('pointerup', () => drag = false);
+const colors = ['#6ff3c4', '#9a8cff', '#ffc46b', '#e9ecf3'];
+tags.forEach((t, i) => t.c = colors[i % 4]);
+(function spin() {
+  const cx = Math.cos(ax), sx = Math.sin(ax), cy = Math.cos(ay), sy = Math.sin(ay);
+  tags.forEach(t => {
+    let y = t.y * cx - t.z * sx, z = t.y * sx + t.z * cx; t.y = y; t.z = z;
+    let x = t.x * cy + t.z * sy; z = -t.x * sy + t.z * cy; t.x = x; t.z = z;
+    const sc = (t.z + 2 * R) / (3 * R);
+    t.el.style.transform = `translate3d(${t.x - t.w / 2}px,${t.y - 12}px,${t.z}px) scale(${.6 + sc * .6})`;
+    t.el.style.opacity = .25 + sc * .75;
+    t.el.style.color = t.c; t.el.style.zIndex = Math.round(t.z + R);
+  });
+  if (!drag) { ax += (.002 - ax) * .02; ay += (.003 - ay) * .02; }
+  requestAnimationFrame(spin);
+})();
+
+// Live GitHub repos
+const LANG = { Python:'#3572A5', HTML:'#e34c26', 'Jupyter Notebook':'#DA5B0B', JavaScript:'#f1e05a', TypeScript:'#3178c6', Rust:'#dea584', Swift:'#F05138', Docs:'#8b93a7', Other:'#8b93a7' };
+const FALLBACK = [
+  ['Planar',null,1,'Indoor mapping, positioning and wayfinding. Turns a floor plan into a routable map with a QR code.'],
+  ['MacSpace',null,1,'A native macOS cleanup and maintenance app: smart scan, space lens, adware protection.'],
+  ['Thali_POS_README.md',null,0,'Thali, a restaurant operating system for Indian restaurants.'],
+  ['Smart-Delivery-Route-Optimizer','HTML',0,'Weighted-graph delivery routing with Dijkstra, greedy scheduling and 2-opt.'],
+  ['Attendence-Management-System','Python',2,'Attendance management system.'],
+  ['mca-aiml-sem1','Python',1,'MCA (AI & ML) Sem 1, subject-wise work.'],
+  ['Freshflow_Project','Jupyter Notebook',1,null],['Power-Knime-projects','HTML',1,null],
+  ['Sales_Data_Analysis_Project','Python',0,null],['linux-admin-monitoring-toolkit','HTML',0,null],
+  ['Black_Friday_Sales','Jupyter Notebook',0,null],['Heart_Disease_EDA','Jupyter Notebook',0,null],
+  ['gdp_analysis_project','Jupyter Notebook',0,null],['Advance-database-management-system',null,1,null]
+].map(([name, language, stargazers_count, description]) => ({ name, language, stargazers_count, description, html_url: 'https://github.com/subhamtewatia1/' + name }));
+
+const grid = document.getElementById('repoGrid'), filters = document.getElementById('filters'), note = document.getElementById('liveNote');
+let repos = [], active = 'All';
+const pretty = n => n.replace(/[_-]/g, ' ').replace(/\.md$|\.ipynb$/, '');
+function render() {
+  const list = active === 'All' ? repos : repos.filter(r => (r.language || 'Docs') === active);
+  grid.innerHTML = list.map(r => `
+    <a class="glass repo" href="${r.html_url}" target="_blank" rel="noopener">
+      <div class="name">${pretty(r.name)}</div>
+      <div class="desc">${r.description ? r.description.replace(/</g,'&lt;') : 'Open the repository for details.'}</div>
+      <div class="meta"><span><i class="lang-dot" style="background:${LANG[r.language || 'Docs'] || LANG.Other}"></i>${r.language || 'Docs'}</span><span>★ ${r.stargazers_count}</span></div>
+    </a>`).join('');
+}
+function setup(list, live) {
+  repos = list.filter(r => r.name !== 'subhamtewatia1' && !r.fork);
+  document.getElementById('repoCount').dataset.count = repos.length + 1;
+  const langs = ['All', ...new Set(repos.map(r => r.language || 'Docs'))];
+  filters.innerHTML = langs.map(l => `<button class="${l === active ? 'on' : ''}">${l}</button>`).join('');
+  filters.querySelectorAll('button').forEach(b => b.onclick = () => { active = b.textContent; filters.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); render(); });
+  note.innerHTML = live ? `<b>● live</b> · ${repos.length} repositories loaded from api.github.com` : 'Showing a cached snapshot (GitHub API unavailable)';
+  render();
+}
+fetch('https://api.github.com/users/subhamtewatia1/repos?per_page=100&sort=updated')
+  .then(r => r.ok ? r.json() : Promise.reject())
+  .then(d => setup(d, true))
+  .catch(() => setup(FALLBACK, false));
+</script>
+</body>
+</html>
